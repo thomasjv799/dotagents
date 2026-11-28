@@ -1,35 +1,61 @@
 #!/usr/bin/env bash
 # Link this repo's skills into each agent tool's personal skills folder.
 #
-#   ./scripts/install.sh                 # all known tools
-#   ./scripts/install.sh claude codex    # only these
+#   ./scripts/install.sh                 # every tool detected on this machine
+#   ./scripts/install.sh claude cursor   # only these (installed or not)
+#   ./scripts/install.sh --all           # every known tool, detected or not
 #   ./scripts/install.sh --uninstall     # remove links that point into this repo
-#   ./scripts/install.sh --list          # show targets
+#   ./scripts/install.sh --list          # show tools, folders and detection
 #
 # Links my own skills (skills/*) plus every upstream skill enabled in
 # vendor/manifest.txt. One symlink per skill, named after its frontmatter `name`,
 # so `git pull` updates every tool and skills kept outside this repo are untouched.
+# Works with macOS's stock bash 3.2 (no associative arrays).
 set -euo pipefail
 
 REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+KNOWN="claude codex cursor"
 
-declare -A TARGETS=(
-  [claude]="${CLAUDE_SKILLS_DIR:-$HOME/.claude/skills}"   # Claude Code
-  [codex]="${CODEX_SKILLS_DIR:-$HOME/.agents/skills}"     # OpenAI Codex CLI / IDE / app
-)
+target_dir() {  # personal skills folder per tool (override with env vars)
+  case "$1" in
+    claude) echo "${CLAUDE_SKILLS_DIR:-$HOME/.claude/skills}" ;;   # Claude Code
+    codex)  echo "${CODEX_SKILLS_DIR:-$HOME/.agents/skills}" ;;    # OpenAI Codex CLI / IDE / app
+    cursor) echo "${CURSOR_SKILLS_DIR:-$HOME/.cursor/skills}" ;;   # Cursor CLI (cursor-agent) + editor
+  esac
+}
+
+detected() {  # is the tool installed here? (config folder or binary on PATH)
+  case "$1" in
+    claude) [[ -d "$HOME/.claude" ]] || command -v claude >/dev/null 2>&1 ;;
+    codex)  [[ -d "$HOME/.codex" ]] || command -v codex >/dev/null 2>&1 ;;
+    cursor) [[ -d "$HOME/.cursor" ]] || command -v cursor-agent >/dev/null 2>&1 || command -v cursor >/dev/null 2>&1 ;;
+  esac
+}
 
 mode=install
 tools=()
+all=false
 for a in "$@"; do
   case "$a" in
     --uninstall) mode=uninstall ;;
-    --list) for t in "${!TARGETS[@]}"; do printf '%-8s %s\n' "$t" "${TARGETS[$t]}"; done; exit 0 ;;
-    -h|--help) sed -n '2,12p' "$0"; exit 0 ;;
-    *) [[ -n "${TARGETS[$a]:-}" ]] || { echo "unknown tool '$a' (known: ${!TARGETS[*]})" >&2; exit 2; }
-       tools+=("$a") ;;
+    --all) all=true ;;
+    --list)
+      for t in $KNOWN; do
+        if detected "$t"; then d="detected"; else d="not found"; fi
+        printf '%-8s %-32s %s\n' "$t" "$(target_dir "$t")" "$d"
+      done
+      exit 0 ;;
+    -h|--help) sed -n '2,14p' "$0"; exit 0 ;;
+    *) case " $KNOWN " in *" $a "*) tools+=("$a") ;;
+         *) echo "unknown tool '$a' (known: $KNOWN)" >&2; exit 2 ;; esac ;;
   esac
 done
-[[ ${#tools[@]} -gt 0 ]] || tools=("${!TARGETS[@]}")
+if [[ ${#tools[@]} -eq 0 ]]; then
+  for t in $KNOWN; do
+    if $all || [[ $mode == uninstall ]] || detected "$t"; then tools+=("$t"); fi
+  done
+fi
+[[ ${#tools[@]} -gt 0 ]] || { echo "no supported tool detected; name one (e.g. install.sh claude) or use --all"; exit 1; }
 
 # --- collect skill dirs ------------------------------------------------------
 skill_dirs=()
@@ -52,13 +78,13 @@ fi
 
 skill_name() {  # frontmatter name, falling back to folder name
   local n
-  n=$(awk 'NR==1 && !/^---/ {exit} NR>1 && /^---/ {exit} /^name:/ {sub(/^name:[ \t]*/,""); gsub(/["\047]/,""); print; exit}' "$1/SKILL.md")
+  n=$(sed -n '2,/^---/{s/^name:[[:space:]]*//p;}' "$1/SKILL.md" | head -1 | tr -d "\"'" | sed 's/[[:space:]]*$//')
   echo "${n:-$(basename "$1")}"
 }
 
 # --- link / unlink ------------------------------------------------------------
 for tool in "${tools[@]}"; do
-  dest="${TARGETS[$tool]}"
+  dest="$(target_dir "$tool")"
   echo "== $tool → $dest"
   if [[ $mode == uninstall ]]; then
     [[ -d "$dest" ]] || continue
@@ -89,6 +115,9 @@ for tool in "${tools[@]}"; do
   echo "  linked $linked skills, skipped $skipped"
 done
 
+if [[ $mode == install && " ${tools[*]} " == *" cursor "* && " ${tools[*]} " == *" claude "* ]]; then
+  echo "note: Cursor also reads ~/.claude/skills. If Cursor lists skills twice, run: install.sh --uninstall cursor"
+fi
 if [[ $mode == install ]]; then
   cfg="$HOME/.config/dotagents/homeserver.env"
   [[ -f "$cfg" ]] || echo "note: homeserver needs $cfg (template: skills/homeserver/homeserver.env.example)"
