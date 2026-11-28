@@ -1,0 +1,13 @@
+# local, machine-specific config: never commit
+*.env
+!*.env.example
+.env*
+!.env.example
+local.config*
+secrets/
+
+__pycache__/
+.pytest_cache/
+.venv/
+node_modules/
+.DS_Store
