@@ -6,6 +6,7 @@
   python scripts/vendor.py report --base REF # markdown report of submodule moves since REF (used on PRs)
   python scripts/vendor.py add owner/repo [--path SUBDIR] [--group NAME]
   python scripts/vendor.py sync              # rewrite vendor/sources.json from submodules
+  python scripts/vendor.py catalog           # regenerate the skill catalog in README.md
 
 vendor/sources.json is the human- and agent-readable list of original sources:
 URL, license, what we take from each, and the commit/date we are pinned to.
@@ -267,6 +268,94 @@ def report(base: str) -> int:
     return 1 if flagged else 0
 
 
+# --- README catalog ------------------------------------------------------------
+
+def frontmatter(skill_dir: Path) -> dict[str, str]:
+    """name/description from SKILL.md, handling quoted and |/> block scalars."""
+    text = (skill_dir / "SKILL.md").read_text(encoding="utf-8", errors="ignore")
+    if not text.startswith("---"):
+        return {}
+    head = text[3:].split("\n---", 1)[0].splitlines()
+    out, i = {}, 0
+    while i < len(head):
+        line = head[i]
+        m = re.match(r"^([A-Za-z_-]+):\s*(.*)$", line)
+        if m:
+            key, val = m.groups()
+            if val in ("|", ">", "|-", ">-", ">+", "|+"):
+                block = []
+                while i + 1 < len(head) and (head[i + 1].startswith((" ", "\t")) or not head[i + 1].strip()):
+                    i += 1
+                    block.append(head[i].strip())
+                val = " ".join(b for b in block if b)
+            out[key] = val.strip().strip("\"'")
+        i += 1
+    return out
+
+
+def short(desc: str, n: int = 120) -> str:
+    desc = re.sub(r"\s+", " ", desc).replace("|", "\\|")
+    first = re.split(r"(?<=[.!?])\s", desc, maxsplit=1)[0]
+    s = first if len(first) <= n else desc[:n].rsplit(" ", 1)[0] + "…"
+    return s
+
+
+def catalog() -> str:
+    """Markdown catalog of every linked skill, grouped like vendor/manifest.txt."""
+    groups: list[tuple[str, list[str]]] = [("My skills", [])]
+    for d in sorted((ROOT / "skills").iterdir()):
+        if (d / "SKILL.md").exists():
+            groups[0][1].append(f"skills/{d.name}")
+    for raw in MANIFEST.read_text().splitlines():
+        s = raw.strip()
+        if s.startswith("## "):
+            title = s[3:]
+            if not groups or groups[-1][0] != title:
+                groups.append((title, []))
+        elif s and not s.startswith("#"):
+            groups[-1][1].append(f"vendor/{s.split('#')[0].strip()}")
+    src = {s["dir"]: s for s in load_sources()}
+    total = sum(len(g[1]) for g in groups)
+    lines = [f"**{total} skills** across {len(src)} upstream sources plus my own. "
+             "Click a group to expand.", ""]
+    for title, paths in groups:
+        if not paths:
+            continue
+        lines += [f"<details{' open' if title == 'My skills' else ''}>",
+                  f"<summary><b>{title}</b> · {len(paths)} skills</summary>", "",
+                  "| Skill | What it does | Source |", "|---|---|---|"]
+        for p in paths:
+            fm = frontmatter(ROOT / p)
+            name = fm.get("name") or Path(p).name
+            if p.startswith("skills/"):
+                where = f"[mine](skills/{Path(p).name})"
+            else:
+                d, _, sub = p.removeprefix("vendor/").partition("/")
+                repo = src.get(d, {}).get("repo", d.replace("__", "/"))
+                url = f"https://github.com/{repo}" + (f"/tree/HEAD/{sub}" if sub and sub != "." else "")
+                where = f"[{repo}]({url})"
+            lines.append(f"| `{name}` | {short(fm.get('description', ''))} | {where} |")
+        lines += ["", "</details>", ""]
+    return "\n".join(lines).rstrip() + "\n"
+
+
+def write_catalog() -> bool:
+    readme = ROOT / "README.md"
+    text = readme.read_text()
+    start, end = "<!-- catalog:start -->", "<!-- catalog:end -->"
+    if start not in text:
+        raise SystemExit("README.md has no <!-- catalog:start --> marker")
+    pre, rest = text.split(start, 1)
+    post = rest.split(end, 1)[1]
+    new = f"{pre}{start}\n{catalog()}{end}{post}"
+    total = len(re.findall(r"^\| `", catalog(), re.M))
+    new = re.sub(r"badge/skills-\d+-", f"badge/skills-{total}-", new)
+    changed = new != text
+    readme.write_text(new)
+    print("README catalog " + ("updated" if changed else "already up to date"))
+    return changed
+
+
 def add(repo: str, path: str | None, group: str) -> None:
     repo = repo.removeprefix("https://github.com/").removeprefix("http://github.com/").removesuffix(".git").strip("/")
     m = re.match(r"^([\w.-]+)/([\w.-]+)(?:/(?:tree|blob)/[^/]+/(.+?))?(?:/SKILL\.md)?$", repo)
@@ -301,6 +390,7 @@ def main() -> int:
     sub = ap.add_subparsers(dest="cmd", required=True)
     sub.add_parser("status")
     sub.add_parser("sync")
+    sub.add_parser("catalog")
     u = sub.add_parser("update"); u.add_argument("repos", nargs="*")
     r = sub.add_parser("report"); r.add_argument("--base", default="origin/main")
     a = sub.add_parser("add"); a.add_argument("repo"); a.add_argument("--path"); a.add_argument("--group", default="Other")
@@ -310,6 +400,8 @@ def main() -> int:
         status()
     elif args.cmd == "sync":
         sync()
+    elif args.cmd == "catalog":
+        write_catalog()
     elif args.cmd == "update":
         update(args.repos)
     elif args.cmd == "report":

@@ -1,10 +1,11 @@
 name: sync-sources
 # After pins move on main, refresh vendor/sources.json (pinned commit/date, license,
-# enabled skills). Done post-merge so Renovate's branches stay Renovate-only.
+# enabled skills) and the README skill catalog + badge.
+# Done post-merge so Renovate branches stay Renovate-only.
 on:
   push:
     branches: [main]
-    paths: [".gitmodules", "vendor/**"]
+    paths: [".gitmodules", "vendor/**", "skills/**"]
   workflow_dispatch:
 
 permissions:
@@ -20,11 +21,11 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: python scripts/vendor.py sync
+      - run: python scripts/vendor.py sync && python scripts/vendor.py catalog
       - name: Commit if changed
         run: |
-          git diff --quiet vendor/sources.json && { echo "sources.json up to date"; exit 0; }
+          git diff --quiet vendor/sources.json README.md && { echo "up to date"; exit 0; }
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "chore: sync vendor/sources.json" vendor/sources.json
+          git commit -m "chore: sync sources.json and README catalog" vendor/sources.json README.md
           git push
