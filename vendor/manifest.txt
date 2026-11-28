@@ -1,0 +1,161 @@
+# Upstream skills to link, one path per line, relative to vendor/.
+# Comment a line out with '#' to stop linking that skill. install.sh and validate.py read this.
+# Update upstreams: ./scripts/update-vendor.sh
+
+## Writing
+# blader__humanizer    # replaced by skills/humanizer (your edited derivative of this one)
+
+## Design & UI
+nextlevelbuilder__ui-ux-pro-max-skill/.claude/skills/banner-design
+nextlevelbuilder__ui-ux-pro-max-skill/.claude/skills/brand
+nextlevelbuilder__ui-ux-pro-max-skill/.claude/skills/design
+nextlevelbuilder__ui-ux-pro-max-skill/.claude/skills/design-system
+nextlevelbuilder__ui-ux-pro-max-skill/.claude/skills/slides
+nextlevelbuilder__ui-ux-pro-max-skill/.claude/skills/ui-styling
+nextlevelbuilder__ui-ux-pro-max-skill/.claude/skills/ui-ux-pro-max
+
+emilkowalski__skills/skills/animate
+emilkowalski__skills/skills/animate-expo
+emilkowalski__skills/skills/animation-performance
+emilkowalski__skills/skills/animation-vocabulary
+emilkowalski__skills/skills/apple-design
+emilkowalski__skills/skills/ask-emil
+emilkowalski__skills/skills/ask-sonner
+emilkowalski__skills/skills/break-ui
+emilkowalski__skills/skills/choreograph
+emilkowalski__skills/skills/emil-design-eng
+emilkowalski__skills/skills/find-animation-opportunities
+emilkowalski__skills/skills/gestures
+emilkowalski__skills/skills/improve-animations
+emilkowalski__skills/skills/learn-taste
+emilkowalski__skills/skills/mobile-native
+emilkowalski__skills/skills/pick-ui-library
+# emilkowalski__skills/skills/prototype    # name clash with mattpocock prototype; swap the # to prefer this one
+emilkowalski__skills/skills/remove-animations
+emilkowalski__skills/skills/review-animations
+emilkowalski__skills/skills/write-swift
+
+Thecsiz__tastemaker/skills/tastemaker
+
+mobbin__skills/skills/best-practices
+mobbin__skills/skills/plain-writing
+mobbin__skills/skills/redesign-screen
+mobbin__skills/skills/search
+
+travisvaleri__fontpool
+
+## Engineering workflow
+obra__superpowers/skills/brainstorming
+obra__superpowers/skills/diagnosing-superpowers
+obra__superpowers/skills/dispatching-parallel-agents
+obra__superpowers/skills/executing-plans
+obra__superpowers/skills/finishing-a-development-branch
+obra__superpowers/skills/receiving-code-review
+obra__superpowers/skills/requesting-code-review
+obra__superpowers/skills/subagent-driven-development
+obra__superpowers/skills/systematic-debugging
+obra__superpowers/skills/test-driven-development
+obra__superpowers/skills/using-git-worktrees
+obra__superpowers/skills/using-superpowers
+obra__superpowers/skills/verification-before-completion
+obra__superpowers/skills/writing-plans
+obra__superpowers/skills/writing-skills
+
+mattpocock__skills/skills/engineering/ask-matt
+mattpocock__skills/skills/engineering/code-review
+mattpocock__skills/skills/engineering/codebase-design
+mattpocock__skills/skills/engineering/diagnosing-bugs
+mattpocock__skills/skills/engineering/domain-modeling
+mattpocock__skills/skills/engineering/grill-with-docs
+mattpocock__skills/skills/engineering/implement
+mattpocock__skills/skills/engineering/implement-spec
+mattpocock__skills/skills/engineering/improve-codebase-architecture
+mattpocock__skills/skills/engineering/pr
+mattpocock__skills/skills/engineering/prototype
+mattpocock__skills/skills/engineering/research
+mattpocock__skills/skills/engineering/retro
+mattpocock__skills/skills/engineering/setup-matt-pocock-skills
+mattpocock__skills/skills/engineering/tdd
+mattpocock__skills/skills/engineering/to-spec
+mattpocock__skills/skills/engineering/to-tickets
+mattpocock__skills/skills/engineering/triage
+mattpocock__skills/skills/engineering/wayfinder
+mattpocock__skills/skills/engineering/wizard
+# mattpocock__skills/skills/in-progress/chief-of-staff    # work in progress upstream
+# mattpocock__skills/skills/in-progress/claude-handoff    # work in progress upstream
+# mattpocock__skills/skills/in-progress/loop-me    # work in progress upstream
+# mattpocock__skills/skills/in-progress/setup-ts-deep-modules    # work in progress upstream
+# mattpocock__skills/skills/in-progress/software-factory    # work in progress upstream
+# mattpocock__skills/skills/in-progress/writing-beats    # work in progress upstream
+# mattpocock__skills/skills/in-progress/writing-fragments    # work in progress upstream
+# mattpocock__skills/skills/in-progress/writing-shape    # work in progress upstream
+mattpocock__skills/skills/misc/git-guardrails-claude-code
+mattpocock__skills/skills/misc/migrate-to-shoehorn
+mattpocock__skills/skills/misc/scaffold-exercises
+mattpocock__skills/skills/misc/setup-pre-commit
+mattpocock__skills/skills/productivity/grill-me
+mattpocock__skills/skills/productivity/grilling
+mattpocock__skills/skills/productivity/handoff
+mattpocock__skills/skills/productivity/teach
+mattpocock__skills/skills/productivity/to-questionnaire
+mattpocock__skills/skills/productivity/wait-what
+mattpocock__skills/skills/productivity/writing-for-agents
+
+addyosmani__agent-skills/skills/accessibility-engineering
+addyosmani__agent-skills/skills/api-and-interface-design
+addyosmani__agent-skills/skills/browser-testing-with-devtools
+addyosmani__agent-skills/skills/ci-cd-and-automation
+addyosmani__agent-skills/skills/code-review-and-quality
+addyosmani__agent-skills/skills/code-simplification
+addyosmani__agent-skills/skills/constraint-driven-development
+addyosmani__agent-skills/skills/context-engineering
+addyosmani__agent-skills/skills/debugging-and-error-recovery
+addyosmani__agent-skills/skills/deprecation-and-migration
+addyosmani__agent-skills/skills/documentation-and-adrs
+addyosmani__agent-skills/skills/doubt-driven-development
+addyosmani__agent-skills/skills/frontend-ui-engineering
+addyosmani__agent-skills/skills/git-workflow-and-versioning
+addyosmani__agent-skills/skills/idea-refine
+addyosmani__agent-skills/skills/incremental-implementation
+addyosmani__agent-skills/skills/interview-me
+addyosmani__agent-skills/skills/observability-and-instrumentation
+addyosmani__agent-skills/skills/performance-optimization
+addyosmani__agent-skills/skills/planning-and-task-breakdown
+addyosmani__agent-skills/skills/security-and-hardening
+addyosmani__agent-skills/skills/shipping-and-launch
+addyosmani__agent-skills/skills/source-driven-development
+addyosmani__agent-skills/skills/spec-driven-development
+# addyosmani__agent-skills/skills/test-driven-development    # name clash with superpowers TDD; swap the # to prefer this one
+addyosmani__agent-skills/skills/using-agent-skills
+
+## Databases
+planetscale__skills/planetscale-autonomous-execution-mode
+planetscale__skills/planetscale-best-practices-matrix
+planetscale__skills/planetscale-change-gates-and-approval-contract
+planetscale__skills/planetscale-codebase-sqlcommenter-instrumentation
+planetscale__skills/planetscale-customer-report-template
+planetscale__skills/planetscale-mcp-agent-operating-model
+planetscale__skills/planetscale-postgres-safety-review
+planetscale__skills/planetscale-pscale-cli-automation
+planetscale__skills/planetscale-query-insights-and-tags
+planetscale__skills/planetscale-readonly-inventory
+planetscale__skills/planetscale-safe-orchestrator
+planetscale__skills/planetscale-schema-recommendations-agent-loop
+planetscale__skills/planetscale-traffic-control-recommendations
+planetscale__skills/planetscale-vitess-safety-review
+planetscale__skills/planetscale-webhook-automation-recommendations
+
+## Tooling & research
+crafter-station__skills/skills/cli-audit
+crafter-station__skills/skills/cli-build
+crafter-station__skills/skills/generate-brand-assets
+crafter-station__skills/skills/intent-layer
+crafter-station__skills/skills/obsidian-plugin-release
+crafter-station__skills/skills/skill-gen
+crafter-station__skills/skills/supply-chain-audit
+crafter-station__skills/skills/surface-recon
+crafter-station__skills/skills/surfacer
+
+morluto__rea/.agents/skills/reverse-engineer-anything
+
+michalparkola__tapestry-skills/youtube-transcript

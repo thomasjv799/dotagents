@@ -1,0 +1,52 @@
+[submodule "vendor/blader__humanizer"]
+	path = vendor/blader__humanizer
+	url = https://github.com/blader/humanizer
+	shallow = true
+[submodule "vendor/nextlevelbuilder__ui-ux-pro-max-skill"]
+	path = vendor/nextlevelbuilder__ui-ux-pro-max-skill
+	url = https://github.com/nextlevelbuilder/ui-ux-pro-max-skill
+	shallow = true
+[submodule "vendor/emilkowalski__skills"]
+	path = vendor/emilkowalski__skills
+	url = https://github.com/emilkowalski/skills
+	shallow = true
+[submodule "vendor/Thecsiz__tastemaker"]
+	path = vendor/Thecsiz__tastemaker
+	url = https://github.com/Thecsiz/tastemaker
+	shallow = true
+[submodule "vendor/mobbin__skills"]
+	path = vendor/mobbin__skills
+	url = https://github.com/mobbin/skills
+	shallow = true
+[submodule "vendor/travisvaleri__fontpool"]
+	path = vendor/travisvaleri__fontpool
+	url = https://github.com/travisvaleri/fontpool
+	shallow = true
+[submodule "vendor/obra__superpowers"]
+	path = vendor/obra__superpowers
+	url = https://github.com/obra/superpowers
+	shallow = true
+[submodule "vendor/mattpocock__skills"]
+	path = vendor/mattpocock__skills
+	url = https://github.com/mattpocock/skills
+	shallow = true
+[submodule "vendor/addyosmani__agent-skills"]
+	path = vendor/addyosmani__agent-skills
+	url = https://github.com/addyosmani/agent-skills
+	shallow = true
+[submodule "vendor/planetscale__skills"]
+	path = vendor/planetscale__skills
+	url = https://github.com/planetscale/skills
+	shallow = true
+[submodule "vendor/crafter-station__skills"]
+	path = vendor/crafter-station__skills
+	url = https://github.com/crafter-station/skills
+	shallow = true
+[submodule "vendor/morluto__rea"]
+	path = vendor/morluto__rea
+	url = https://github.com/morluto/rea
+	shallow = true
+[submodule "vendor/michalparkola__tapestry-skills"]
+	path = vendor/michalparkola__tapestry-skills
+	url = https://github.com/michalparkola/tapestry-skills
+	shallow = true

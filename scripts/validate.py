@@ -123,11 +123,57 @@ def check_marketplace(root: Path) -> list[str]:
     return errors
 
 
+def manifest_entries(root: Path) -> list[str]:
+    m = root / "vendor" / "manifest.txt"
+    if not m.exists():
+        return []
+    out = []
+    for raw in m.read_text(encoding="utf-8").splitlines():
+        s = raw.split("#", 1)[0].strip()
+        if s:
+            out.append(s)
+    return out
+
+
+def check_vendor(root: Path) -> list[str]:
+    """Manifest paths exist and every linked skill name (own + vendored) is unique."""
+    errors: list[str] = []
+    names: dict[str, str] = {}
+
+    def claim(name: str, where: str) -> None:
+        if name in names:
+            errors.append(f"skill name '{name}' used by both {names[name]} and {where}: "
+                          "comment one out in vendor/manifest.txt")
+        names[name] = where
+
+    for d in sorted(p for p in (root / "skills").iterdir() if p.is_dir()):
+        meta, _ = parse_frontmatter((d / "SKILL.md").read_text(encoding="utf-8")) if (d / "SKILL.md").exists() else (None, "")
+        claim((meta or {}).get("name") or d.name, f"skills/{d.name}")
+
+    entries = manifest_entries(root)
+    fetched = any((root / "vendor").glob("*/.git"))
+    if entries and not fetched:
+        return errors + ["vendor/ submodules not fetched: run `git submodule update --init --depth 1`"]
+    for e in entries:
+        f = root / "vendor" / e / "SKILL.md"
+        if not f.exists():
+            errors.append(f"vendor/manifest.txt: {e} has no SKILL.md (moved or removed upstream?)")
+            continue
+        meta, _ = parse_frontmatter(f.read_text(encoding="utf-8", errors="ignore"))
+        if not meta or not meta.get("description"):
+            errors.append(f"vendor/{e}/SKILL.md: missing frontmatter description")
+        claim((meta or {}).get("name") or Path(e).name, f"vendor/{e}")
+    return errors
+
+
 def scan_secrets(root: Path) -> list[str]:
     findings: list[str] = []
+    upstream = {p.resolve() for p in (root / "vendor").glob("*") if p.is_dir()}
     for f in root.rglob("*"):
         if not f.is_file() or any(part in SKIP_DIRS for part in f.parts):
             continue
+        if any(u in f.resolve().parents for u in upstream):
+            continue  # third-party code: reviewed on update, not ours to scrub
         if f.suffix not in TEXT_SUFFIXES:
             continue
         try:
@@ -163,6 +209,7 @@ def main() -> int:
     sections = {
         "Skills": check_skills(root),
         "Marketplace": check_marketplace(root),
+        "Vendor": check_vendor(root),
         "Secret scan": scan_secrets(root),
     }
     failed = False

@@ -1,0 +1,273 @@
+[
+  {
+    "dir": "addyosmani__agent-skills",
+    "repo": "addyosmani/agent-skills",
+    "url": "https://github.com/addyosmani/agent-skills",
+    "license": "MIT",
+    "group": "Engineering workflow",
+    "notes": "test-driven-development disabled: clashes with superpowers.",
+    "pinned_commit": "e997ac5b9a74",
+    "skills_enabled": [
+      "skills/accessibility-engineering",
+      "skills/api-and-interface-design",
+      "skills/browser-testing-with-devtools",
+      "skills/ci-cd-and-automation",
+      "skills/code-review-and-quality",
+      "skills/code-simplification",
+      "skills/constraint-driven-development",
+      "skills/context-engineering",
+      "skills/debugging-and-error-recovery",
+      "skills/deprecation-and-migration",
+      "skills/documentation-and-adrs",
+      "skills/doubt-driven-development",
+      "skills/frontend-ui-engineering",
+      "skills/git-workflow-and-versioning",
+      "skills/idea-refine",
+      "skills/incremental-implementation",
+      "skills/interview-me",
+      "skills/observability-and-instrumentation",
+      "skills/performance-optimization",
+      "skills/planning-and-task-breakdown",
+      "skills/security-and-hardening",
+      "skills/shipping-and-launch",
+      "skills/source-driven-development",
+      "skills/spec-driven-development",
+      "skills/using-agent-skills"
+    ]
+  },
+  {
+    "dir": "blader__humanizer",
+    "repo": "blader/humanizer",
+    "url": "https://github.com/blader/humanizer",
+    "license": "MIT",
+    "group": "Writing",
+    "notes": "Upstream of skills/humanizer (my edited derivative). Not linked; diff against it when updating.",
+    "pinned_commit": "a32f24407364",
+    "skills_enabled": []
+  },
+  {
+    "dir": "crafter-station__skills",
+    "repo": "crafter-station/skills",
+    "url": "https://github.com/crafter-station/skills",
+    "license": "MIT",
+    "group": "Tooling & research",
+    "notes": "",
+    "pinned_commit": "f0fe474d76ed",
+    "skills_enabled": [
+      "skills/cli-audit",
+      "skills/cli-build",
+      "skills/generate-brand-assets",
+      "skills/intent-layer",
+      "skills/obsidian-plugin-release",
+      "skills/skill-gen",
+      "skills/supply-chain-audit",
+      "skills/surface-recon",
+      "skills/surfacer"
+    ]
+  },
+  {
+    "dir": "emilkowalski__skills",
+    "repo": "emilkowalski/skills",
+    "url": "https://github.com/emilkowalski/skills",
+    "license": "MIT",
+    "group": "Design & UI",
+    "notes": "prototype disabled: clashes with mattpocock prototype.",
+    "pinned_commit": "64eb3deb9a5f",
+    "skills_enabled": [
+      "skills/animate",
+      "skills/animate-expo",
+      "skills/animation-performance",
+      "skills/animation-vocabulary",
+      "skills/apple-design",
+      "skills/ask-emil",
+      "skills/ask-sonner",
+      "skills/break-ui",
+      "skills/choreograph",
+      "skills/emil-design-eng",
+      "skills/find-animation-opportunities",
+      "skills/gestures",
+      "skills/improve-animations",
+      "skills/learn-taste",
+      "skills/mobile-native",
+      "skills/pick-ui-library",
+      "skills/remove-animations",
+      "skills/review-animations",
+      "skills/write-swift"
+    ]
+  },
+  {
+    "dir": "mattpocock__skills",
+    "repo": "mattpocock/skills",
+    "url": "https://github.com/mattpocock/skills",
+    "license": "MIT",
+    "group": "Engineering workflow",
+    "notes": "skills/in-progress/* disabled (WIP upstream).",
+    "pinned_commit": "bbadaa631c37",
+    "skills_enabled": [
+      "skills/engineering/ask-matt",
+      "skills/engineering/code-review",
+      "skills/engineering/codebase-design",
+      "skills/engineering/diagnosing-bugs",
+      "skills/engineering/domain-modeling",
+      "skills/engineering/grill-with-docs",
+      "skills/engineering/implement",
+      "skills/engineering/implement-spec",
+      "skills/engineering/improve-codebase-architecture",
+      "skills/engineering/pr",
+      "skills/engineering/prototype",
+      "skills/engineering/research",
+      "skills/engineering/retro",
+      "skills/engineering/setup-matt-pocock-skills",
+      "skills/engineering/tdd",
+      "skills/engineering/to-spec",
+      "skills/engineering/to-tickets",
+      "skills/engineering/triage",
+      "skills/engineering/wayfinder",
+      "skills/engineering/wizard",
+      "skills/misc/git-guardrails-claude-code",
+      "skills/misc/migrate-to-shoehorn",
+      "skills/misc/scaffold-exercises",
+      "skills/misc/setup-pre-commit",
+      "skills/productivity/grill-me",
+      "skills/productivity/grilling",
+      "skills/productivity/handoff",
+      "skills/productivity/teach",
+      "skills/productivity/to-questionnaire",
+      "skills/productivity/wait-what",
+      "skills/productivity/writing-for-agents"
+    ]
+  },
+  {
+    "dir": "michalparkola__tapestry-skills",
+    "repo": "michalparkola/tapestry-skills",
+    "url": "https://github.com/michalparkola/tapestry-skills",
+    "license": "MIT",
+    "group": "Tooling & research",
+    "notes": "Only youtube-transcript (uses yt-dlp).",
+    "pinned_commit": "80e1dc56df74",
+    "skills_enabled": [
+      "youtube-transcript"
+    ]
+  },
+  {
+    "dir": "mobbin__skills",
+    "repo": "mobbin/skills",
+    "url": "https://github.com/mobbin/skills",
+    "license": "MIT",
+    "group": "Design & UI",
+    "notes": "",
+    "pinned_commit": "29833bd81a9d",
+    "skills_enabled": [
+      "skills/best-practices",
+      "skills/plain-writing",
+      "skills/redesign-screen",
+      "skills/search"
+    ]
+  },
+  {
+    "dir": "morluto__rea",
+    "repo": "morluto/rea",
+    "url": "https://github.com/morluto/rea",
+    "license": "MIT",
+    "group": "Tooling & research",
+    "notes": "Only reverse-engineer-anything; needs the REA MCP server/CLI to do real work. rea-* skills are for developing REA itself.",
+    "pinned_commit": "295bdfaf73d4",
+    "skills_enabled": [
+      ".agents/skills/reverse-engineer-anything"
+    ]
+  },
+  {
+    "dir": "nextlevelbuilder__ui-ux-pro-max-skill",
+    "repo": "nextlevelbuilder/ui-ux-pro-max-skill",
+    "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+    "license": "MIT",
+    "group": "Design & UI",
+    "notes": "Skills taken from .claude/skills/; cli/assets/ holds duplicates.",
+    "pinned_commit": "75992e4c0a88",
+    "skills_enabled": [
+      ".claude/skills/banner-design",
+      ".claude/skills/brand",
+      ".claude/skills/design",
+      ".claude/skills/design-system",
+      ".claude/skills/slides",
+      ".claude/skills/ui-styling",
+      ".claude/skills/ui-ux-pro-max"
+    ]
+  },
+  {
+    "dir": "obra__superpowers",
+    "repo": "obra/superpowers",
+    "url": "https://github.com/obra/superpowers",
+    "license": "MIT",
+    "group": "Engineering workflow",
+    "notes": "Its test-driven-development is the one linked.",
+    "pinned_commit": "22f0b463e7a5",
+    "skills_enabled": [
+      "skills/brainstorming",
+      "skills/diagnosing-superpowers",
+      "skills/dispatching-parallel-agents",
+      "skills/executing-plans",
+      "skills/finishing-a-development-branch",
+      "skills/receiving-code-review",
+      "skills/requesting-code-review",
+      "skills/subagent-driven-development",
+      "skills/systematic-debugging",
+      "skills/test-driven-development",
+      "skills/using-git-worktrees",
+      "skills/using-superpowers",
+      "skills/verification-before-completion",
+      "skills/writing-plans",
+      "skills/writing-skills"
+    ]
+  },
+  {
+    "dir": "planetscale__skills",
+    "repo": "planetscale/skills",
+    "url": "https://github.com/planetscale/skills",
+    "license": "MIT",
+    "group": "Databases",
+    "notes": "",
+    "pinned_commit": "999045cfbad7",
+    "skills_enabled": [
+      "planetscale-autonomous-execution-mode",
+      "planetscale-best-practices-matrix",
+      "planetscale-change-gates-and-approval-contract",
+      "planetscale-codebase-sqlcommenter-instrumentation",
+      "planetscale-customer-report-template",
+      "planetscale-mcp-agent-operating-model",
+      "planetscale-postgres-safety-review",
+      "planetscale-pscale-cli-automation",
+      "planetscale-query-insights-and-tags",
+      "planetscale-readonly-inventory",
+      "planetscale-safe-orchestrator",
+      "planetscale-schema-recommendations-agent-loop",
+      "planetscale-traffic-control-recommendations",
+      "planetscale-vitess-safety-review",
+      "planetscale-webhook-automation-recommendations"
+    ]
+  },
+  {
+    "dir": "Thecsiz__tastemaker",
+    "repo": "Thecsiz/tastemaker",
+    "url": "https://github.com/Thecsiz/tastemaker",
+    "license": "multiple (see LICENSE)",
+    "group": "Design & UI",
+    "notes": "SKILL.md/scripts MIT; kb/ is CC BY 4.0: attribute 'Tastemaker by Jason Csizmadi'.",
+    "pinned_commit": "e39f724b0596",
+    "skills_enabled": [
+      "skills/tastemaker"
+    ]
+  },
+  {
+    "dir": "travisvaleri__fontpool",
+    "repo": "travisvaleri/fontpool",
+    "url": "https://github.com/travisvaleri/fontpool",
+    "license": "MIT",
+    "group": "Design & UI",
+    "notes": "Single skill at repo root (name: fontpool-typography).",
+    "pinned_commit": "13f7860e1413",
+    "skills_enabled": [
+      "."
+    ]
+  }
+]

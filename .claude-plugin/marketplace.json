@@ -14,21 +14,36 @@
       "description": "Operate a Tailscale-reachable home server: file transfer, Jellyfin, Postgres stack, self-hosted runners. Reads host details from a local env file.",
       "source": "./",
       "strict": false,
-      "skills": ["./skills/homeserver"]
+      "skills": [
+        "./skills/homeserver"
+      ]
     },
     {
       "name": "writing",
       "description": "Editing skills for prose, starting with humanizer (remove AI-writing tells).",
       "source": "./",
       "strict": false,
-      "skills": ["./skills/humanizer"]
+      "skills": [
+        "./skills/humanizer"
+      ]
     },
     {
       "name": "ml-hiring",
       "description": "Scenario-based interview question banks for AI/ML/Cloud roles.",
       "source": "./",
       "strict": false,
-      "skills": ["./skills/interview-question-generator"]
+      "skills": [
+        "./skills/interview-question-generator"
+      ]
+    },
+    {
+      "name": "dotagents-meta",
+      "description": "Keep dotagents itself up to date: pull upstream skill repos, review changes, add new sources.",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/update-dotagents"
+      ]
     }
   ]
 }
