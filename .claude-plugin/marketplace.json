@@ -1,11 +1,11 @@
 {
-  "name": "thomasjv799-agent-toolkit",
+  "name": "dotagents",
   "owner": {
     "name": "Thomas J Varghese",
     "url": "https://github.com/thomasjv799"
   },
   "metadata": {
-    "description": "Personal skills and plugins for agentic frameworks: Claude Code, LangGraph, Bedrock agents.",
+    "description": "Dotfiles for AI agents: personal skills and plugins that work across Claude Code, Codex and LangGraph.",
     "version": "0.1.0"
   },
   "plugins": [

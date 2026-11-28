@@ -15,7 +15,7 @@ Host-specific values (IPs, usernames, paths) are **not** in this repo. They live
 local, gitignored env file. Before running any command below, load it:
 
 ```bash
-set -a; source "${HOMESERVER_ENV:-$HOME/.config/agent-toolkit/homeserver.env}"; set +a
+set -a; source "${HOMESERVER_ENV:-$HOME/.config/dotagents/homeserver.env}"; set +a
 ```
 
 If the file doesn't exist, copy `homeserver.env.example` from this skill's folder to

@@ -1,35 +1,42 @@
-# agent-toolkit
+# dotagents
 
-My skills and plugins for agentic frameworks. One source of truth, many runtimes:
+Dotfiles for AI agents: my personal skills and plugins, kept in one place so they
+move with me across tools. Switching from Codex to Claude Code (or back, or to a
+new machine) is a clone and one command.
 
-- **Claude Code / Claude apps**: installable as a plugin marketplace
-- **LangGraph / LangChain**: through a small loader in `adapters/langgraph`
-- **Anything else**: skills are plain `SKILL.md` folders (YAML frontmatter + markdown), the common Agent Skills format
-
-## Layout
-
-```
-skills/                  framework-agnostic skills (the core asset)
-  homeserver/            run my Tailscale home server (host details via local env file)
-  humanizer/             strip AI-writing tells from prose
-  interview-question-generator/   scenario-based AI/ML/Cloud interview banks
-adapters/langgraph/      SKILL.md → LangChain tools + system-prompt index
-mcp-servers/             my own MCP servers (coming)
-.claude-plugin/marketplace.json   plugin bundles over skills/
-scripts/validate.py      frontmatter lint + secret scan (runs in CI and as a pre-commit hook)
+```bash
+git clone https://github.com/thomasjv799/dotagents ~/dotagents
+~/dotagents/scripts/install.sh          # links every skill into every supported tool
 ```
 
-## Use with Claude Code
+Skills use the open `SKILL.md` format (a folder with YAML frontmatter, markdown
+instructions and optional scripts or references), which Claude Code, Codex and
+others all read. Nothing is written per tool, so nothing has to be ported.
+
+## Where it plugs in
+
+| Tool | How | Skills location |
+|---|---|---|
+| Claude Code | `install.sh claude`, or the plugin marketplace below | `~/.claude/skills/` |
+| OpenAI Codex (CLI, IDE, app) | `install.sh codex` | `~/.agents/skills/` |
+| LangGraph / LangChain | `adapters/langgraph/skill_loader.py` | loaded from `skills/` |
+| Anything else | point it at `skills/`, or add a target to `install.sh` | — |
+
+`install.sh` symlinks each skill folder, so a `git pull` updates every tool at once.
+Skills you keep outside the repo are left alone. Useful flags: `--list`,
+`--uninstall`, or name tools (`install.sh codex`). Override a location with
+`CLAUDE_SKILLS_DIR` / `CODEX_SKILLS_DIR`.
+
+### Claude Code plugin marketplace
 
 ```text
-/plugin marketplace add thomasjv799/agent-toolkit
-/plugin install writing@thomasjv799-agent-toolkit
+/plugin marketplace add thomasjv799/dotagents
+/plugin install writing@dotagents
 ```
 
-Plugins: `homelab`, `writing`, `ml-hiring`. Each one points at folders in `skills/`,
-so nothing is duplicated.
+Plugins `homelab`, `writing` and `ml-hiring` just point at folders in `skills/`.
 
-## Use with LangGraph
+### LangGraph
 
 ```python
 from skill_loader import discover_skills, make_skill_tools, skills_index_prompt
@@ -43,31 +50,46 @@ agent = create_react_agent(
 )
 ```
 
-Only names and descriptions go into the prompt. The agent calls `load_skill` to pull
-in a full skill when it needs one, and `read_skill_file` for bundled references.
-See `adapters/langgraph/example_agent.py` for a Bedrock example.
+Only names and descriptions go into the prompt. The agent calls `load_skill` when a
+task matches, and `read_skill_file` for bundled references. See
+`adapters/langgraph/example_agent.py` for a Bedrock example.
+
+## Skills
+
+| Skill | What it's for |
+|---|---|
+| `homeserver` | Run my Tailscale home server: transfers, Jellyfin, Postgres stack, runners |
+| `humanizer` | Strip AI-writing tells from prose without changing what it says |
+| `interview-question-generator` | Scenario-based interview question banks for AI/ML/Cloud roles |
+
+## Layout
+
+```
+skills/                  one folder per skill (the source of truth)
+adapters/langgraph/      SKILL.md → LangChain tools + prompt index
+mcp-servers/             my own MCP servers (coming)
+.claude-plugin/          Claude Code marketplace manifest
+scripts/install.sh       link skills into each tool
+scripts/validate.py      frontmatter lint + secret scan
+```
 
 ## Adding a skill
 
-1. `skills/<kebab-name>/SKILL.md` with `name` (same as the folder) and `description`.
-   The description decides when the skill fires, so say *when to use it*, concretely.
+1. Create `skills/<kebab-name>/SKILL.md` with `name` (same as the folder) and
+   `description`. The description decides when the skill fires, so state concretely
+   *when to use it*, with the key trigger words first.
 2. Put long docs in `references/` and helpers in `scripts/` inside the skill folder.
-3. Add it to a plugin in `.claude-plugin/marketplace.json`.
-4. `python scripts/validate.py`
+3. Optionally add it to a plugin in `.claude-plugin/marketplace.json`.
+4. Run `python scripts/validate.py`, commit, then `install.sh` on each machine.
 
 ## No secrets in this repo
 
 This repo is public. Machine-specific values (IPs, users, paths) live in local
-gitignored files such as `~/.config/agent-toolkit/homeserver.env`; each skill ships an
+gitignored files such as `~/.config/dotagents/homeserver.env`, and each skill ships an
 `.env.example`. Passwords stay in a password manager. `validate.py` blocks private
-and Tailscale IPs, API keys and tokens, password assignments and similar on every
-commit and in CI. Install the hook once per clone:
-
-```bash
-./scripts/install-hooks.sh
-```
-
-If a line really needs to pass the scan (for example a test fixture), add `validate:allow` to it.
+and Tailscale IPs, API keys, tokens, password assignments and similar on every
+commit (`./scripts/install-hooks.sh`, once per clone) and in CI. If a line really
+needs to pass the scan, such as a test fixture, add `validate:allow` to it.
 
 ## Credits
 
