@@ -63,6 +63,7 @@ as one symlink per skill named after the skill. Restart your agents afterwards.
 | **Claude Code** | `~/.claude/skills/` | `install.sh claude` | My own skills are also a [plugin marketplace](#claude-code-plugin-marketplace) |
 | **OpenAI Codex** (CLI, IDE, app) | `~/.agents/skills/` | `install.sh codex` | Codex shortens descriptions when the skill list is long; see [context cost](#context-cost) |
 | **Cursor CLI** (`cursor-agent`) and editor | `~/.cursor/skills/` | `install.sh cursor` | Cursor also reads `~/.claude/skills`. If skills show up twice, run `install.sh --uninstall cursor` |
+| **Claude app** (chat, desktop) | n/a | `build-plugins.py` → install the `.plugin` files | One plugin per group: `dotagents-mine`, `-design-ui`, `-engineering-workflow`, `-databases`, `-tooling-research` |
 | **LangGraph / LangChain** | n/a | [`skill_loader.py`](adapters/langgraph/skill_loader.py) | Progressive disclosure via `load_skill` / `read_skill_file` tools |
 | **Anything else** | n/a | Point it at `skills/` + `vendor/` | Or add a target in `install.sh` (one line in `target_dir`) |
 
@@ -336,6 +337,7 @@ flowchart LR
 | `python3 scripts/vendor.py update [owner/repo]` | Pull upstream now and report changes |
 | `python3 scripts/vendor.py add owner/repo --group "…"` | Track a new source (subfolder URLs work) |
 | `python3 scripts/vendor.py catalog` | Regenerate the catalog above |
+| `python3 scripts/build-plugins.py` | Package every skill as Claude app plugins (one `.plugin` per group) |
 | `python3 scripts/validate.py` | Lint skills, check clashes, scan for secrets |
 | `scripts/install-hooks.sh` | Run `validate.py` before every commit |
 

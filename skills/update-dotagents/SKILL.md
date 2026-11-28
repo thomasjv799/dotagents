@@ -57,6 +57,8 @@ there's none, or he wants it right now, do the manual flow:
    `test-driven-development` and `prototype`.
 5. `git add -A && git commit -m "Update upstream skills: <repos that moved>"` and push.
 6. Re-link locally: `./scripts/install.sh`. It also prunes links to removed skills.
+   For the Claude app, rebuild the plugins with `python3 scripts/build-plugins.py`
+   and send Thomas the `.plugin` files for the groups that changed so he can reinstall them.
 7. Report to Thomas: which sources moved, which skills changed, anything new or
    removed, and anything flagged in review.
 
