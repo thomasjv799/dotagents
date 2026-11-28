@@ -38,7 +38,7 @@ flowchart LR
     install --> claude["Claude Code<br/>~/.claude/skills"]
     install --> codex["Codex<br/>~/.agents/skills"]
     install --> cursor["Cursor CLI<br/>~/.cursor/skills"]
-    repo -. skill_loader.py .-> lg["LangGraph agents"]
+    repo -.->|"skill_loader.py"| lg["LangGraph agents"]
 ```
 
 ## 🚀 Quick start
