@@ -17,7 +17,25 @@ Use an existing clone (usually `~/dotagents`); otherwise
 `git clone https://github.com/thomasjv799/dotagents && cd dotagents`.
 Then `git pull && git submodule update --init --depth 1`.
 
-## "Update my skills"
+## How updates normally arrive
+
+Renovate (`.github/renovate.json`) checks every submodule each Monday morning (IST)
+and opens one grouped PR, **"Update upstream skills"**, labelled `upstream-skills`.
+On that PR:
+- the `skills-report` workflow comments with a table of changed, new and removed skills
+  per source, a compare link, new external hosts, and any **risky added lines**
+  (the check fails when something is flagged)
+- the `validate` workflow checks for name clashes and skills moved upstream
+
+After merge, `sync-sources` refreshes `vendor/sources.json` on main.
+
+So when Thomas says "update my skills", **first look for an open `upstream-skills`
+PR** (`gh pr list --label upstream-skills`, or the GitHub UI). If there is one, read
+its report comment and diff, do the review in step 2 below, enable or disable new and
+removed skills in the manifest (push to the PR branch), merge, then step 6. If
+there's none, or he wants it right now, do the manual flow:
+
+## Manual update (on demand)
 
 1. `python3 scripts/vendor.py update` pulls every source (or name some:
    `vendor.py update obra/superpowers`). It prints one line per source:

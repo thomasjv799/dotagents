@@ -1,0 +1,42 @@
+name: skills-report
+# On PRs that move vendor/ submodule pins (Renovate's weekly "upstream skills" PR,
+# or a manual `vendor.py update`): post a report of changed / new / removed skills,
+# and fail if added lines in third-party skills look risky, so the PR needs a human look.
+on:
+  pull_request:
+    paths: [".gitmodules", "vendor/**"]
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: true
+          fetch-depth: 1
+      - name: Fetch base branch
+        run: git fetch --depth 1 origin "${{ github.base_ref }}"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build report
+        id: report
+        run: |
+          set +e
+          python scripts/vendor.py report --base "origin/${{ github.base_ref }}" > report.md
+          echo "flagged=$?" >> "$GITHUB_OUTPUT"
+          cat report.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Comment on PR
+        uses: marocchino/sticky-pull-request-comment@v2
+        with:
+          header: skills-report
+          path: report.md
+      - name: Fail if risky lines were added
+        if: steps.report.outputs.flagged != '0'
+        run: |
+          echo "::error::Risky lines added in upstream skills. Review the PR comment before merging."
+          exit 1

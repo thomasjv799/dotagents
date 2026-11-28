@@ -65,7 +65,23 @@ then re-run `install.sh`.
 
 ## Keeping it up to date
 
-Ask any agent to "update my skills" (the `update-dotagents` skill), or do it by hand:
+The same approach as [awesome-claude-plugins](https://github.com/quemsah/awesome-claude-plugins):
+a bot opens scheduled, grouped PRs and CI gates them.
+
+1. **Renovate** checks every upstream repo each Monday morning (IST) and opens one PR,
+   *Update upstream skills*, that moves the submodule pins.
+2. **`skills-report`** comments on that PR with what changed in each source (changed,
+   new and removed skills, plus a compare link) and scans every added line for risky
+   instructions (pipe-to-shell, credential paths, "ignore previous instructions",
+   skip-permissions flags…). If anything is flagged, the check fails so the PR waits
+   for a human.
+3. **`validate`** fails on skill-name clashes or manifest entries that moved upstream.
+4. Merge, and **`sync-sources`** refreshes `vendor/sources.json` (pinned commit and date).
+5. Run `git pull && ./scripts/install.sh` on each machine.
+
+GitHub Actions in the workflows are pinned to digests and bumped monthly in their own
+PR. Asking an agent to "update my skills" (the `update-dotagents` skill) reviews and
+merges the open PR, or runs the manual flow:
 
 ```bash
 python3 scripts/vendor.py update      # pull every upstream; lists changed / new / removed skills

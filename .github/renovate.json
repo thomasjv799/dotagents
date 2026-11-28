@@ -1,0 +1,26 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["config:recommended", "helpers:pinGitHubActionDigests"],
+  "timezone": "Asia/Kolkata",
+  "labels": ["dependencies"],
+  "git-submodules": {
+    "enabled": true
+  },
+  "packageRules": [
+    {
+      "description": "Upstream skill repos (vendor/ submodules): one grouped PR a week. The skills-report workflow comments on it with changed/new/removed skills and flags risky additions.",
+      "matchManagers": ["git-submodules"],
+      "groupName": "upstream skills",
+      "commitMessageTopic": "upstream skills",
+      "schedule": ["before 9am on monday"],
+      "labels": ["upstream-skills"],
+      "automerge": false
+    },
+    {
+      "description": "GitHub Actions used by CI: pinned to digests, bumped monthly in one PR.",
+      "matchManagers": ["github-actions"],
+      "groupName": "github actions",
+      "schedule": ["before 9am on the first day of the month"]
+    }
+  ]
+}

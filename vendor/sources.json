@@ -7,6 +7,7 @@
     "group": "Engineering workflow",
     "notes": "test-driven-development disabled: clashes with superpowers.",
     "pinned_commit": "e997ac5b9a74",
+    "pinned_date": "2026-11-23",
     "skills_enabled": [
       "skills/accessibility-engineering",
       "skills/api-and-interface-design",
@@ -43,6 +44,7 @@
     "group": "Writing",
     "notes": "Upstream of skills/humanizer (my edited derivative). Not linked; diff against it when updating.",
     "pinned_commit": "a32f24407364",
+    "pinned_date": "2026-11-19",
     "skills_enabled": []
   },
   {
@@ -53,6 +55,7 @@
     "group": "Tooling & research",
     "notes": "",
     "pinned_commit": "f0fe474d76ed",
+    "pinned_date": "2026-09-02",
     "skills_enabled": [
       "skills/cli-audit",
       "skills/cli-build",
@@ -73,6 +76,7 @@
     "group": "Design & UI",
     "notes": "prototype disabled: clashes with mattpocock prototype.",
     "pinned_commit": "64eb3deb9a5f",
+    "pinned_date": "2026-11-15",
     "skills_enabled": [
       "skills/animate",
       "skills/animate-expo",
@@ -103,6 +107,7 @@
     "group": "Engineering workflow",
     "notes": "skills/in-progress/* disabled (WIP upstream).",
     "pinned_commit": "bbadaa631c37",
+    "pinned_date": "2026-11-27",
     "skills_enabled": [
       "skills/engineering/ask-matt",
       "skills/engineering/code-review",
@@ -145,6 +150,7 @@
     "group": "Tooling & research",
     "notes": "Only youtube-transcript (uses yt-dlp).",
     "pinned_commit": "80e1dc56df74",
+    "pinned_date": "2026-03-11",
     "skills_enabled": [
       "youtube-transcript"
     ]
@@ -157,6 +163,7 @@
     "group": "Design & UI",
     "notes": "",
     "pinned_commit": "29833bd81a9d",
+    "pinned_date": "2026-11-26",
     "skills_enabled": [
       "skills/best-practices",
       "skills/plain-writing",
@@ -172,6 +179,7 @@
     "group": "Tooling & research",
     "notes": "Only reverse-engineer-anything; needs the REA MCP server/CLI to do real work. rea-* skills are for developing REA itself.",
     "pinned_commit": "295bdfaf73d4",
+    "pinned_date": "2026-11-28",
     "skills_enabled": [
       ".agents/skills/reverse-engineer-anything"
     ]
@@ -184,6 +192,7 @@
     "group": "Design & UI",
     "notes": "Skills taken from .claude/skills/; cli/assets/ holds duplicates.",
     "pinned_commit": "75992e4c0a88",
+    "pinned_date": "2026-11-29",
     "skills_enabled": [
       ".claude/skills/banner-design",
       ".claude/skills/brand",
@@ -202,6 +211,7 @@
     "group": "Engineering workflow",
     "notes": "Its test-driven-development is the one linked.",
     "pinned_commit": "22f0b463e7a5",
+    "pinned_date": "2026-11-03",
     "skills_enabled": [
       "skills/brainstorming",
       "skills/diagnosing-superpowers",
@@ -228,6 +238,7 @@
     "group": "Databases",
     "notes": "",
     "pinned_commit": "999045cfbad7",
+    "pinned_date": "2026-09-02",
     "skills_enabled": [
       "planetscale-autonomous-execution-mode",
       "planetscale-best-practices-matrix",
@@ -254,6 +265,7 @@
     "group": "Design & UI",
     "notes": "SKILL.md/scripts MIT; kb/ is CC BY 4.0: attribute 'Tastemaker by Jason Csizmadi'.",
     "pinned_commit": "e39f724b0596",
+    "pinned_date": "2026-10-25",
     "skills_enabled": [
       "skills/tastemaker"
     ]
@@ -266,6 +278,7 @@
     "group": "Design & UI",
     "notes": "Single skill at repo root (name: fontpool-typography).",
     "pinned_commit": "13f7860e1413",
+    "pinned_date": "2026-10-14",
     "skills_enabled": [
       "."
     ]
